@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+pytest-cache-files-*/
+
+# Virtual environments
+.venv
+
+# Local secrets
+.env
+deployments/**/.env
+
+# Local editor/assistant state
+.idea/
+.claude/
+.codex_tmp/
+
+# Runtime outputs
+logs/
+fred_direct_test.json

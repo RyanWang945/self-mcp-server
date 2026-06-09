@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "docker.xuanyuan.run/mcp/playwright:latest",
+        "--headless",
+        "--no-sandbox"
+      ]
+    }
+  }
+}

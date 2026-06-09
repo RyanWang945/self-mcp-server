@@ -1,0 +1,33 @@
+# Local MCP stack config.
+#
+# Shape:
+# - Codex-style server entries: command, args, env.
+# - OpenCode-style local stdio intent: type: stdio/local.
+mcpServers:
+  fred:
+    type: stdio
+    command: ".venv/Scripts/python.exe"
+    args: ["main.py"]
+    cwd: "."
+    env_files:
+      - ".env"
+    env:
+      MCP_TRANSPORT: "stdio"
+      FASTMCP_SHOW_SERVER_BANNER: "false"
+    required_env:
+      - FRED_API_KEY
+
+  github:
+    type: stdio
+    command: "docker"
+    args:
+      - "run"
+      - "--rm"
+      - "-i"
+      - "--env"
+      - "GITHUB_PERSONAL_ACCESS_TOKEN"
+      - "docker.xuanyuan.run/mcp/github:latest"
+    env_files:
+      - "deployments/github-mcp/.env"
+    required_env:
+      - GITHUB_PERSONAL_ACCESS_TOKEN
