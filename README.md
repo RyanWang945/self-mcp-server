@@ -1,6 +1,6 @@
 # self-mcp-server
 
-FastMCP server for querying FRED financial and macroeconomic data.
+FastMCP server for querying FRED financial and macroeconomic data plus AKShare A-share stock basics.
 
 Design doc:
 
@@ -84,6 +84,11 @@ uv run python main.py
 - `fred_get_vintage_dates`
 - `fred_get_canonical_indicators`
 - `fred_get_macro_snapshot`
+- `akshare_stock_zh_a_code_name`
+- `akshare_stock_profile_cninfo`
+- `akshare_stock_valuation_em`
+- `akshare_stock_financial_abstract`
+- `akshare_stock_basic_metrics`
 
 All tools return a common envelope:
 

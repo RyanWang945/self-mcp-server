@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from fred_mcp.tools import ALL_TOOLS
+from akshare_mcp.tools import ALL_TOOLS as AKSHARE_TOOLS
+from fred_mcp.tools import ALL_TOOLS as FRED_TOOLS
 
 
 def create_server():
     from fastmcp import FastMCP
 
-    mcp = FastMCP(name="FRED MCP Server")
-    for tool in ALL_TOOLS:
+    mcp = FastMCP(name="Self MCP Server")
+    for tool in [*FRED_TOOLS, *AKSHARE_TOOLS]:
         mcp.add_tool(tool)
     return mcp
 

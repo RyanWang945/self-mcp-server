@@ -2,6 +2,7 @@ import inspect
 from typing import get_type_hints
 
 from fred_mcp.models import FredAggregationMethod, FredFrequency, FredUnits, SortOrder
+from akshare_mcp.tools import ALL_TOOLS as AKSHARE_TOOLS
 from fred_mcp.tools import ALL_TOOLS, fred_get_observations
 
 
@@ -14,6 +15,16 @@ def test_tool_names_snapshot():
         "fred_get_vintage_dates",
         "fred_get_canonical_indicators",
         "fred_get_macro_snapshot",
+    ]
+
+
+def test_akshare_tool_names_snapshot():
+    assert [tool.__name__ for tool in AKSHARE_TOOLS] == [
+        "akshare_stock_zh_a_code_name",
+        "akshare_stock_profile_cninfo",
+        "akshare_stock_valuation_em",
+        "akshare_stock_financial_abstract",
+        "akshare_stock_basic_metrics",
     ]
 
 
